@@ -1,0 +1,1111 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>PORTOFOLIO</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0-beta3/css/all.min.css">
+    <style>
+        /* CSS Variables for consistent theming */
+        :root {
+            --primary-color: #a200ff;
+            --secondary-color: #5e08ff;
+            --accent-color: #4902bb;
+            --text-dark: #7800da;
+            --text-light: #4400ff;
+            --bg-light: #000000;
+            --bg-white: #000000;
+            --border-color: #050505;
+            --shadow-light: 0 2px 10px rgba(0, 0, 0, 0.1);
+            --shadow-medium: 0 4px 20px rgba(0, 0, 0, 0.15);
+            --transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+            --border-radius: 12px;
+            --spacing-xs: 0.5rem;
+            --spacing-sm: 1rem;
+            --spacing-md: 2rem;
+            --spacing-lg: 3rem;
+            --spacing-xl: 4rem;
+        }
+
+        /* Reset and Base Styles */
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        html {
+            scroll-behavior: smooth;
+            font-size: 16px;
+        }
+
+        body {
+            font-family: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+            line-height: 1.6;
+            color: var(--text-dark);
+            background-color: var(--bg-white);
+            overflow-x: hidden;
+        }
+
+        /* Container */
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 0 var(--spacing-sm);
+        }
+
+        /* Header Styles */
+        .header {
+            background: linear-gradient(135deg, var(--bg-white) 0%, var(--bg-light) 100%);
+            padding: var(--spacing-md) 0;
+            box-shadow: var(--shadow-light);
+            position: sticky;
+            top: 0;
+            z-index: 1000;
+            animation: slideDown 0.8s ease-out;
+            transition: var(--transition);
+            transform: translateY(0);
+        }
+
+        .header.compact {
+            padding: var(--spacing-xs) 0;
+            background: rgba(0, 0, 0, 0.95);
+            backdrop-filter: blur(10px);
+        }
+
+        .header.compact .profile-section {
+            opacity: 0;
+            visibility: hidden;
+            height: 0;
+            margin: 0;
+            transform: translateY(-20px);
+        }
+
+        .header.compact .header-content {
+            gap: 0;
+        }
+
+        .header.compact .nav-menu {
+            margin: 0;
+        }
+
+        .header-content {
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            gap: var(--spacing-md);
+        }
+
+        .profile-section {
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            gap: var(--spacing-sm);
+            transition: all 0.4s cubic-bezier(0.4, 0, 0.2, 1);
+            overflow: hidden;
+        }
+
+        .profile-image {
+            width: 120px;
+            height: 120px;
+            border-radius: 50%;
+            object-fit: cover;
+            border: 4px solid var(--secondary-color);
+            box-shadow: var(--shadow-medium);
+            transition: var(--transition);
+            animation: fadeInUp 1s ease-out 0.2s both;
+        }
+
+        .profile-image:hover {
+            transform: scale(1.05);
+            box-shadow: 0 8px 30px rgba(39, 174, 96, 0.3);
+        }
+
+        .main-title {
+            font-size: 2.5rem;
+            font-weight: 700;
+            color: var(--primary-color);
+            text-align: center;
+            animation: fadeInUp 1s ease-out 0.4s both;
+        }
+
+        /* Navigation Styles */
+        .nav-menu {
+            width: 100%;
+            transition: var(--transition);
+        }
+
+        .nav-list {
+            display: flex;
+            justify-content: center;
+            flex-wrap: wrap;
+            gap: var(--spacing-sm);
+            list-style: none;
+        }
+
+        .nav-link {
+            display: inline-block;
+            padding: var(--spacing-xs) var(--spacing-sm);
+            text-decoration: none;
+            color: var(--text-dark);
+            font-weight: 500;
+            border-radius: var(--border-radius);
+            transition: var(--transition);
+            position: relative;
+        }
+
+        .nav-link::before {
+            content: '';
+            position: absolute;
+            bottom: 0;
+            left: 50%;
+            width: 0;
+            height: 2px;
+            background: var(--secondary-color);
+            transition: var(--transition);
+            transform: translateX(-50%);
+        }
+
+        .nav-link:hover {
+            color: var(--secondary-color);
+            background-color: rgba(39, 174, 96, 0.1);
+        }
+
+        .nav-link:hover::before {
+            width: 100%;
+        }
+
+        /* Main Content */
+        .main-content {
+            padding: var(--spacing-lg) 0;
+        }
+
+        /* Section Styles */
+        .section {
+            padding: var(--spacing-xl) 0;
+            opacity: 0;
+            transform: translateY(30px);
+            animation: fadeInUp 0.8s ease-out forwards;
+        }
+
+        .section:nth-child(even) {
+            background-color: var(--bg-light);
+        }
+
+        .section-title {
+            font-size: 2.2rem;
+            font-weight: 600;
+            color: var(--primary-color);
+            text-align: center;
+            margin-bottom: var(--spacing-lg);
+            position: relative;
+        }
+
+        .section-title::after {
+            content: '';
+            position: absolute;
+            bottom: -10px;
+            left: 50%;
+            width: 60px;
+            height: 3px;
+            background: linear-gradient(90deg, var(--secondary-color), var(--accent-color));
+            transform: translateX(-50%);
+            border-radius: 2px;
+        }
+
+        /* About Section */
+        .about-content {
+            max-width: 800px;
+            margin: 0 auto;
+            text-align: center;
+        }
+
+        .about-text {
+            font-size: 1.1rem;
+            line-height: 1.8;
+            color: var(--text-light);
+            animation: fadeIn 1s ease-out 0.3s both;
+        }
+
+        /* Hobbies Section */
+        .hobbies-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: var(--spacing-md);
+            margin-top: var(--spacing-md);
+        }
+
+        .hobby-item {
+            background: var(--bg-white);
+            padding: var(--spacing-md);
+            border-radius: var(--border-radius);
+            text-align: center;
+            box-shadow: var(--shadow-light);
+            transition: var(--transition);
+            animation: fadeInUp 0.6s ease-out forwards;
+        }
+
+        .hobby-item:hover {
+            transform: translateY(-5px);
+            box-shadow: var(--shadow-medium);
+        }
+
+        .hobby-icon {
+            font-size: 2.5rem;
+            color: var(--secondary-color);
+            margin-bottom: var(--spacing-sm);
+            transition: var(--transition);
+        }
+
+        .hobby-item:hover .hobby-icon {
+            transform: scale(1.1);
+            color: var(--accent-color);
+        }
+
+        .hobby-item h3 {
+            font-size: 1.3rem;
+            font-weight: 600;
+            margin-bottom: var(--spacing-xs);
+            color: var(--primary-color);
+        }
+
+        .hobby-item p {
+            color: var(--text-light);
+            font-size: 0.95rem;
+        }
+
+        /* Friends Section */
+        .friends-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: var(--spacing-md);
+            margin-top: var(--spacing-md);
+        }
+
+        .friend-card {
+            background: var(--bg-white);
+            padding: var(--spacing-md);
+            border-radius: var(--border-radius);
+            box-shadow: var(--shadow-light);
+            transition: var(--transition);
+            display: flex;
+            align-items: center;
+            gap: var(--spacing-sm);
+            animation: fadeInUp 0.6s ease-out forwards;
+        }
+
+        .friend-card:hover {
+            transform: translateY(-3px);
+            box-shadow: var(--shadow-medium);
+        }
+
+        .friend-image {
+            width: 80px;
+            height: 80px;
+            border-radius: 50%;
+            object-fit: cover;
+            border: 3px solid var(--secondary-color);
+            transition: var(--transition);
+        }
+
+        .friend-card:hover .friend-image {
+            transform: scale(1.05);
+        }
+
+        .friend-info h3 {
+            font-size: 1.2rem;
+            font-weight: 600;
+            color: var(--primary-color);
+            margin-bottom: var(--spacing-xs);
+        }
+
+        .friend-info p {
+            color: var(--text-light);
+            font-size: 0.9rem;
+            line-height: 1.5;
+        }
+
+        /* Songs Section */
+        .songs-list {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(350px, 1fr));
+            gap: var(--spacing-sm);
+            margin-top: var(--spacing-md);
+        }
+
+        .song-item {
+            background: var(--bg-white);
+            padding: var(--spacing-sm) var(--spacing-md);
+            border-radius: var(--border-radius);
+            box-shadow: var(--shadow-light);
+            transition: var(--transition);
+            display: flex;
+            align-items: center;
+            gap: var(--spacing-sm);
+            animation: fadeInUp 0.6s ease-out forwards;
+        }
+
+        .song-item:hover {
+            transform: translateX(5px);
+            box-shadow: var(--shadow-medium);
+            background: linear-gradient(135deg, var(--bg-white) 0%, rgba(39, 174, 96, 0.05) 100%);
+        }
+
+        .song-icon {
+            font-size: 1.5rem;
+            color: var(--secondary-color);
+            transition: var(--transition);
+        }
+
+        .song-item:hover .song-icon {
+            transform: rotate(15deg) scale(1.1);
+            color: var(--accent-color);
+        }
+
+        .song-info h3 {
+            font-size: 1.1rem;
+            font-weight: 600;
+            color: var(--primary-color);
+            margin-bottom: 2px;
+        }
+
+        .song-info p {
+            color: var(--text-light);
+            font-size: 0.9rem;
+        }
+
+        /* Skills Section */
+        .skills-grid {
+            display: grid;
+            gap: var(--spacing-md);
+            margin-top: var(--spacing-md);
+            max-width: 800px;
+            margin-left: auto;
+            margin-right: auto;
+        }
+
+        .skill-item {
+            background: var(--bg-white);
+            padding: var(--spacing-md);
+            border-radius: var(--border-radius);
+            box-shadow: var(--shadow-light);
+            transition: var(--transition);
+            animation: fadeInUp 0.6s ease-out forwards;
+        }
+
+        .skill-item:hover {
+            transform: translateY(-2px);
+            box-shadow: var(--shadow-medium);
+        }
+
+        .skill-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: var(--spacing-sm);
+        }
+
+        .skill-name {
+            font-weight: 600;
+            color: var(--primary-color);
+            font-size: 1.1rem;
+        }
+
+        .skill-percentage {
+            font-weight: 500;
+            color: var(--secondary-color);
+            font-size: 0.95rem;
+        }
+
+        .skill-bar {
+            height: 8px;
+            background-color: var(--border-color);
+            border-radius: 4px;
+            overflow: hidden;
+            position: relative;
+        }
+
+        .skill-progress {
+            height: 100%;
+            background: linear-gradient(90deg, var(--secondary-color), var(--accent-color));
+            border-radius: 4px;
+            width: 0;
+            transition: width 1.5s cubic-bezier(0.4, 0, 0.2, 1);
+            position: relative;
+        }
+
+        .skill-progress::after {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            right: 0;
+            bottom: 0;
+            background: linear-gradient(90deg, transparent, rgba(255, 255, 255, 0.3), transparent);
+            animation: shimmer 2s infinite;
+        }
+
+        /* Footer Styles */
+        .footer {
+            background: var(--primary-color);
+            color: var(--bg-white);
+            padding: var(--spacing-lg) 0;
+            text-align: center;
+        }
+
+        .footer-content {
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            gap: var(--spacing-md);
+        }
+
+        .copyright {
+            font-size: 0.9rem;
+            opacity: 0.8;
+        }
+
+        .social-links {
+            display: flex;
+            gap: var(--spacing-sm);
+        }
+
+        .social-link {
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            width: 45px;
+            height: 45px;
+            background: rgba(255, 255, 255, 0.1);
+            color: var(--bg-white);
+            text-decoration: none;
+            border-radius: 50%;
+            transition: var(--transition);
+            font-size: 1.2rem;
+        }
+
+        .social-link:hover {
+            background: var(--secondary-color);
+            transform: translateY(-3px);
+            box-shadow: 0 5px 15px rgba(39, 174, 96, 0.4);
+        }
+
+        /* Animations */
+        @keyframes fadeIn {
+            from {
+                opacity: 0;
+            }
+            to {
+                opacity: 1;
+            }
+        }
+
+        @keyframes fadeInUp {
+            from {
+                opacity: 0;
+                transform: translateY(30px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        @keyframes slideDown {
+            from {
+                opacity: 0;
+                transform: translateY(-100%);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        @keyframes shimmer {
+            0% {
+                transform: translateX(-100%);
+            }
+            100% {
+                transform: translateX(100%);
+            }
+        }
+
+        /* Responsive Design */
+        @media (max-width: 768px) {
+            :root {
+                --spacing-sm: 0.75rem;
+                --spacing-md: 1.5rem;
+                --spacing-lg: 2rem;
+                --spacing-xl: 2.5rem;
+            }
+            .main-title {
+                font-size: 2rem;
+            }
+            .section-title {
+                font-size: 1.8rem;
+            }
+            .header-content {
+                gap: var(--spacing-sm);
+            }
+            .profile-image {
+                width: 100px;
+                height: 100px;
+            }
+            .nav-list {
+                flex-direction: column;
+                align-items: center;
+                gap: var(--spacing-xs);
+            }
+            .nav-link {
+                padding: var(--spacing-xs) var(--spacing-md);
+                min-width: 120px;
+                text-align: center;
+            }
+            .hobbies-grid {
+                grid-template-columns: 1fr;
+            }
+            .friends-grid {
+                grid-template-columns: 1fr;
+            }
+            .songs-list {
+                grid-template-columns: 1fr;
+            }
+            .friend-card {
+                flex-direction: column;
+                text-align: center;
+            }
+            .footer-content {
+                gap: var(--spacing-sm);
+            }
+            .social-links {
+                gap: var(--spacing-xs);
+            }
+        }
+
+        @media (max-width: 480px) {
+            .container {
+                padding: 0 var(--spacing-xs);
+            }
+            .main-title {
+                font-size: 1.75rem;
+            }
+            .section-title {
+                font-size: 1.5rem;
+            }
+            .about-text {
+                font-size: 1rem;
+            }
+            .hobby-item,
+            .friend-card,
+            .song-item,
+            .skill-item {
+                padding: var(--spacing-sm);
+            }
+        }
+
+        /* Accessibility */
+        @media (prefers-reduced-motion: reduce) {
+            *,
+            *::before,
+            *::after {
+                animation-duration: 0.01ms !important;
+                animation-iteration-count: 1 !important;
+                transition-duration: 0.01ms !important;
+            }
+            html {
+                scroll-behavior: auto;
+            }
+        }
+
+        /* High contrast mode support */
+        @media (prefers-contrast: high) {
+            :root {
+                --shadow-light: 0 2px 10px rgba(0, 0, 0, 0.3);
+                --shadow-medium: 0 4px 20px rgba(0, 0, 0, 0.4);
+            }
+        }
+
+        /* Print styles */
+        @media print {
+            .header,
+            .footer {
+                background: none !important;
+                box-shadow: none !important;
+            }
+            .section {
+                page-break-inside: avoid;
+            }
+        }
+    </style>
+</head>
+<body>
+
+    <header class="header">
+        <div class="container">
+            <div class="header-content">
+                <div class="profile-section">
+                    <img src="https://files.catbox.moe/oz2tyk.jpeg" alt="Foto guah" class="profile-image">
+                    <h1 class="main-title">mikael adonai</h1>
+                </div>
+                <nav class="nav-menu">
+                    <ul class="nav-list">
+                        <li><a href="#tentang" class="nav-link">Tentang Saya</a></li>
+                        <li><a href="#hobi" class="nav-link">Hobi</a></li>
+                        <li><a href="#teman" class="nav-link">Teman</a></li>
+                        <li><a href="#lagu" class="nav-link">Lagu Favorit</a></li>
+                        <li><a href="#kemampuan" class="nav-link">Kemampuan</a></li>
+                    </ul>
+                </nav>
+            </div>
+        </div>
+    </header>
+
+    <main class="main-content">
+        <section id="tentang" class="section">
+            <div class="container">
+                <h2 class="section-title">tentang saya</h2>
+                <div class="about-content">
+                    <p class="about-text">
+                        jadi, nama gw mikael adonai hizkia prasetyo lebih seringnnya dipanggil mikael
+                        udah sih gitu doang gw gak biat jelasin lebih panjang dawg.
+                    </p>
+                </div>
+            </div>
+        </section>
+
+        <section id="hobi" class="section">
+            <div class="container">
+                <h2 class="section-title">Hobi Saya</h2>
+                <div class="hobbies-grid">
+                    <div class="hobby-item">
+                        <i class="fas fa-code hobby-icon"></i>
+                        <h3>Programming</h3>
+                        <p>Coding dan mengembangkan aplikasi web</p>
+                    </div>
+                    <div class="hobby-item">
+                        <i class="fas fa-camera hobby-icon"></i>
+                        <h3>Fotografi</h3>
+                        <p>gw sukanya ngefoto</p>
+                    </div>
+                    <div class="hobby-item">
+                        <i class="fas fa-music hobby-icon"></i>
+                        <h3>Musik</h3>
+                        <p>dengerin musik supaya enak lah pas ngoding dan lain-lain</p>
+                    </div>
+                    <div class="hobby-item">
+                        <i class="fas fa-gamepad hobby-icon"></i>
+                        <h3>Gaming</h3>
+                        <p>Bermain game rhytm dan FPS udh</p>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <section id="teman" class="section">
+            <div class="container">
+                <h2 class="section-title">Teman-Teman</h2>
+                <div class="friends-grid">
+                    <div class="friend-card">
+                        <img src="https://files.catbox.moe/69t8rw.jpeg" alt="Foto petra" class="friend-image">
+                        <div class="friend-info">
+                            <h3>Petra</h3>
+                            <p>Petra, punya waifu namanya lilith dan dia orangnya pinter mtk dan gw biasanya manggil pet pet :3</p>
+                        </div>
+                    </div>
+                    <div class="friend-card">
+                        <img src="https://files.catbox.moe/onkjwx.jpeg" alt="Foto alvaro" class="friend-image">
+                        <div class="friend-info">
+                            <h3>Alvaro</h3>
+                            <p>alvaro, orangnya suka bikin tools hacking dan jago ngehack web </p>
+                        </div>
+                    </div>
+                    <div class="friend-card">
+                        <img src="https://files.catbox.moe/w2ejdx.jpeg" alt="Foto angelo" class="friend-image">
+                        <div class="friend-info">
+                            <h3>Angelo</h3>
+                            <p>Angelo, orangnya lucu punya aib foto dia nunggi sambil video call dawg, gw pakein dia PP ini karena memang ini tampangnya</p>
+                        </div>
+                    </div>
+                    <div class="friend-card">
+                        <img src="https://files.catbox.moe/9sija2.jpeg alt="Foto ilham" class="friend-image">
+                        <div class="friend-info">
+                            <h3>ilham</h3>
+                            <p>Ilham, pc nerd kid dan suka main the finals sama osu juga orangnya random</p>
+                        </div>
+                    </div>
+                    <div class="friend-card">
+                        <img src="https://files.catbox.moe/tuliev.jpeg" alt="Foto wildan" class="friend-image">
+                        <div class="friend-info">
+                            <h3>Wildan</h3>
+                            <p>Wildan, suka femboy dan WW2 juga bla bla bla dan bla bla bla pokoknya suka femboy</p>
+                        </div>
+                    </div>
+
+                    <div class="friend-card">
+                        <img src="https://files.catbox.moe/1qwgwp.jpeg" alt="Foto yhujin" class="friend-image">
+                        <div class="friend-info">
+                            <h3>yhujin</h3>
+                            <p>yhujinism, gtw gw kenal dia darimana pokoknya suka ngelawak dan dia bikin executor dan cheat game</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <section id="lagu" class="section">
+            <div class="container">
+                <h2 class="section-title">Lagu Favorit</h2>
+                <div class="songs-list">
+                    <div class="song-item">
+                        <i class="fas fa-headphones song-icon"></i>
+                        <div class="song-info">
+                            <h3>Bohemian Rhapsody</h3>
+                            <p>Queen</p>
+                        </div>
+                    </div>
+                    <div class="song-item">
+                        <i class="fas fa-headphones song-icon"></i>
+                        <div class="song-info">
+                            <h3>Imagine</h3>
+                            <p>John Lemon :v</p>
+                        </div>
+                    </div>
+                    <div class="song-item">
+                        <i class="fas fa-headphones song-icon"></i>
+                        <div class="song-info">
+                            <h3>let down</h3>
+                            <p>RadioHead</p>
+                        </div>
+                    </div>
+                    <div class="song-item">
+                        <i class="fas fa-headphones song-icon"></i>
+                        <div class="song-info">
+                            <h3>Tarot</h3>
+                            <p>Feast</p>
+                        </div>
+                    </div>
+                    <div class="song-item">
+                        <i class="fas fa-headphones song-icon"></i>
+                        <div class="song-info">
+                            <h3>cincin</h3>
+                            <p>Hindia</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <section id="kemampuan" class="section">
+            <div class="container">
+                <h2 class="section-title">Kemampuan</h2>
+                <div class="skills-grid">
+                    <div class="skill-item">
+                        <div class="skill-header">
+                            <span class="skill-name">HTML & CSS</span>
+                            <span class="skill-percentage">60%</span>
+                        </div>
+                        <div class="skill-bar">
+                            <div class="skill-progress" data-width="60"></div>
+                        </div>
+                    </div>
+                    <div class="skill-item">
+                        <div class="skill-header">
+                            <span class="skill-name">python</span>
+                            <span class="skill-percentage">85%</span>
+                        </div>
+                        <div class="skill-bar">
+                            <div class="skill-progress" data-width="85"></div>
+                        </div>
+                    </div>
+                    <div class="skill-item">
+                        <div class="skill-header">
+                            <span class="skill-name">Node.js</span>
+                            <span class="skill-percentage">75%</span>
+                        </div>
+                        <div class="skill-bar">
+                            <div class="skill-progress" data-width="75"></div>
+                        </div>
+                    </div>
+                    <div class="skill-item">
+                        <div class="skill-header">
+                            <span class="skill-name">UI/UX Design</span>
+                            <span class="skill-percentage">40%</span>
+                        </div>
+                        <div class="skill-bar">
+                            <div class="skill-progress" data-width="40"></div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+    </main>
+
+    <footer class="footer">
+        <div class="container">
+            <div class="footer-content">
+                <p class="copyright">© 2025 Portfolio Saya. All rights reserved.</p>
+                <div class="social-links">
+                    <a href="#" class="social-link"><i class="fab fa-linkedin-in"></i></a>
+                    <a href="#" class="social-link"><i class="fab fa-github"></i></a>
+                    <a href="#" class="social-link"><i class="fab fa-twitter"></i></a>
+                    <a href="#" class="social-link"><i class="fab fa-instagram"></i></a>
+                </div>
+            </div>
+        </div>
+    </footer>
+
+    <script>
+        // Smooth scrolling for navigation links
+        document.addEventListener('DOMContentLoaded', function() {
+            // Initialize animations and interactions
+            initSmoothScrolling();
+            initSkillBars();
+            initScrollAnimations();
+            initParallaxEffects();
+            initHeaderAnimation();
+            initActiveNavigation(); // Added this to ensure active navigation state works
+            initHoverEffects();
+            initSkillsReveal();
+            optimizePerformance();
+            initEasterEgg();
+        });
+
+        /**
+         * Initialize header animation on scroll
+         */
+        function initHeaderAnimation() {
+            const header = document.querySelector('.header');
+            window.addEventListener('scroll', () => {
+                const currentScrollY = window.scrollY;
+                // Switch to compact header when scrolled down more than 50px
+                if (currentScrollY > 50) {
+                    header.classList.add('compact');
+                } else {
+                    header.classList.remove('compact');
+                }
+            });
+        }
+
+        /**
+         * Initialize smooth scrolling for navigation links
+         */
+        function initSmoothScrolling() {
+            const navLinks = document.querySelectorAll('.nav-link');
+            navLinks.forEach(link => {
+                link.addEventListener('click', function(e) {
+                    e.preventDefault();
+                    const targetId = this.getAttribute('href');
+                    const targetSection = document.querySelector(targetId);
+                    if (targetSection) {
+                        // Smooth scroll to target section
+                        targetSection.scrollIntoView({
+                            behavior: 'smooth',
+                            block: 'start'
+                        });
+                    }
+                });
+            });
+        }
+
+        /**
+         * Initialize skill progress bars animation
+         */
+        function initSkillBars() {
+            const skillBars = document.querySelectorAll('.skill-progress');
+            const animateSkillBars = () => {
+                skillBars.forEach(bar => {
+                    const rect = bar.getBoundingClientRect();
+                    const isVisible = rect.top < window.innerHeight && rect.bottom > 0;
+                    if (isVisible && !bar.classList.contains('animated')) {
+                        const width = bar.getAttribute('data-width');
+                        bar.style.width = width + '%';
+                        bar.classList.add('animated');
+                    }
+                });
+            };
+            // Initial check
+            animateSkillBars();
+            // Check on scroll
+            window.addEventListener('scroll', animateSkillBars);
+        }
+
+        /**
+         * Initialize scroll-triggered animations
+         */
+        function initScrollAnimations() {
+            const observerOptions = {
+                threshold: 0.1,
+                rootMargin: '0px 0px -50px 0px'
+            };
+            const observer = new IntersectionObserver((entries) => {
+                entries.forEach(entry => {
+                    if (entry.isIntersecting) {
+                        entry.target.style.opacity = '1';
+                        entry.target.style.transform = 'translateY(0)';
+                        // Add staggered animation for grid items
+                        const gridItems = entry.target.querySelectorAll('.hobby-item, .friend-card, .song-item, .skill-item');
+                        gridItems.forEach((item, index) => {
+                            setTimeout(() => {
+                                item.style.opacity = '1';
+                                item.style.transform = 'translateY(0)';
+                            }, index * 100);
+                        });
+                    }
+                });
+            }, observerOptions);
+            // Observe all sections
+            const sections = document.querySelectorAll('.section');
+            sections.forEach(section => {
+                observer.observe(section);
+            });
+        }
+
+        /**
+         * Initialize subtle parallax effects
+         */
+        function initParallaxEffects() {
+            const parallaxElements = document.querySelectorAll('.profile-image, .section-title');
+            window.addEventListener('scroll', () => {
+                const scrolled = window.pageYOffset;
+                const rate = scrolled * -0.5;
+                parallaxElements.forEach(element => {
+                    const rect = element.getBoundingClientRect();
+                    const isVisible = rect.top < window.innerHeight && rect.bottom > 0;
+                    if (isVisible) {
+                        element.style.transform = `translateY(${rate * 0.1}px)`;
+                    }
+                });
+            });
+        }
+
+        /**
+         * Add active navigation state based on scroll position
+         */
+        function initActiveNavigation() {
+            const sections = document.querySelectorAll('.section');
+            const navLinks = document.querySelectorAll('.nav-link');
+            window.addEventListener('scroll', () => {
+                let current = '';
+                sections.forEach(section => {
+                    const sectionTop = section.offsetTop;
+                    const sectionHeight = section.clientHeight;
+                    if (window.pageYOffset >= sectionTop - 200) {
+                        current = section.getAttribute('id');
+                    }
+                });
+                navLinks.forEach(link => {
+                    link.classList.remove('active');
+                    if (link.getAttribute('href') === `#${current}`) {
+                        link.classList.add('active');
+                    }
+                });
+            });
+        }
+
+        /**
+         * Add hover effects for interactive elements
+         */
+        function initHoverEffects() {
+            // Add ripple effect to buttons and cards
+            const interactiveElements = document.querySelectorAll('.hobby-item, .friend-card, .song-item, .social-link');
+            interactiveElements.forEach(element => {
+                element.addEventListener('mouseenter', function() {
+                    this.style.transform = 'translateY(-5px)';
+                });
+                element.addEventListener('mouseleave', function() {
+                    this.style.transform = 'translateY(0)';
+                });
+            });
+        }
+
+        /**
+         * Add smooth reveal animation for skills section
+         */
+        function initSkillsReveal() {
+            const skillsSection = document.querySelector('#kemampuan');
+            const skillItems = document.querySelectorAll('.skill-item');
+            const observer = new IntersectionObserver((entries) => {
+                entries.forEach(entry => {
+                    if (entry.isIntersecting) {
+                        skillItems.forEach((item, index) => {
+                            setTimeout(() => {
+                                item.style.opacity = '1';
+                                item.style.transform = 'translateX(0)';
+                            }, index * 200);
+                        });
+                    }
+                });
+            }, {
+                threshold: 0.3
+            });
+            observer.observe(skillsSection);
+        }
+
+        /**
+         * Add performance optimization
+         */
+        function optimizePerformance() {
+            // Throttle scroll events
+            let scrollTimeout;
+            const originalScrollHandler = window.onscroll;
+            window.addEventListener('scroll', () => {
+                if (scrollTimeout) {
+                    clearTimeout(scrollTimeout);
+                }
+                scrollTimeout = setTimeout(() => {
+                    if (originalScrollHandler) {
+                        originalScrollHandler();
+                    }
+                }, 16); // ~60fps
+            });
+        }
+
+        /**
+         * Add Easter egg or fun interaction
+         */
+        function initEasterEgg() {
+            let clickCount = 0;
+            const profileImage = document.querySelector('.profile-image');
+            profileImage.addEventListener('click', () => {
+                clickCount++;
+                if (clickCount === 5) {
+                    profileImage.style.animation = 'spin 1s ease-in-out';
+                    setTimeout(() => {
+                        profileImage.style.animation = '';
+                    }, 1000);
+                    clickCount = 0;
+                }
+            });
+        }
+
+        // Add spin animation for easter egg
+        const style = document.createElement('style');
+        style.textContent = `
+            @keyframes spin {
+                from { transform: rotate(0deg) scale(1); }
+                50% { transform: rotate(180deg) scale(1.1); }
+                to { transform: rotate(360deg) scale(1); }
+            }
+            .keyboard-navigation *:focus {
+                outline: 2px solid var(--secondary-color);
+                outline-offset: 2px;
+            }
+        `;
+        document.head.appendChild(style);
+
+        document.addEventListener('keydown', function(e) {
+            if (e.key === 'Tab') {
+                document.body.classList.add('keyboard-navigation');
+            }
+        });
+
+        document.addEventListener('mousedown', function() {
+            document.body.classList.remove('keyboard-navigation');
+        });
+    </script>
+</body>
+</html>
